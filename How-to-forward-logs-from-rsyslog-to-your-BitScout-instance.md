@@ -1,9 +1,9 @@
 The BitScout multi-container application currently exposes a syslog data receiving port at 5140/tcp. To forward logs from a system running rsyslog add the following file to your `/etc/rsyslog.d/` directory and restart rsyslog:
 
 ```
-# cat bitscout-forward.conf
+# cat 99-bitscout-forward.conf
 *.*       @@bitscout.localdomain:5140
-# cp bitscout-forward.conf /etc/rsyslog.d
+# cp 99-bitscout-forward.conf /etc/rsyslog.d
 # systemctl restart rsyslogd.service
 ```
 
