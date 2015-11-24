@@ -5,15 +5,6 @@ This should work with any platform where the **atomic** command is available.  F
     $ atomic --version
     1.4
 
-Grab and build the individual images:
-
-    $ for repo in docker-fluentd docker-elasticsearch docker-kibana docker-qpid-router efk-atomicapp ; do
-      git clone https://github.com/BitScoutOrg/$repo
-      cd $repo
-      ./build-image.sh
-      cd ..
-    done
-
 Create a persistent directory for elasticsearch:
 
     $ HOSTDIR=${HOSTDIR:-/var/lib/bitscout}
@@ -40,3 +31,22 @@ If you do a `docker ps` you should see the fluentd, kibana, elasticsearch, and q
 To stop and erase the containers:
 
     $ docker stop `docker ps -q` ; docker rm `docker ps -qa`
+
+If the images are not available, build them from the BitScoutOrg git repos:
+
+Grab and build the individual images:
+
+    $ for repo in fluentd elasticsearch kibana qpid-router rsyslog ; do
+      git clone https://github.com/BitScoutOrg/docker-$repo
+      cd $repo
+      ./build-image.sh
+      cd ..
+      git clone https://github.com/BitScoutOrg/nulecule-$repo
+      cd $repo
+      ./build-image.sh
+      cd ..
+    done
+    $ git clone https://github.com/BitScoutOrg/efk-atomicapp
+    $ cd efk-atomicapp
+    $ ./build-image.sh
+
