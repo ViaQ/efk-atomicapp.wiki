@@ -26,6 +26,8 @@ Run the app:
     $ cd bitscout-efk-atomicapp
     $ wget https://github.com/BitScoutOrg/efk-atomicapp/blob/master/answers.conf
     $ atomic run bitscout/efk-atomicapp
+    OR
+    $ atomic run bitscout/efk-atomicapp --provider=docker # run without answers.conf
 
 If you do a `docker ps` you should see the fluentd, kibana, elasticsearch, and qpid-router containers running.  NOTE: `atomic run` should pull all of the necessary images from dockerhub using the `latest` tag.
 
