@@ -24,6 +24,7 @@ NOTE: You have to use sudo because atomic run uses sudo somehow to create files 
 Run the app:
 
     $ cd bitscout-efk-atomicapp
+    $ wget https://github.com/BitScoutOrg/efk-atomicapp/blob/master/answers.conf
     $ atomic run bitscout/efk-atomicapp
 
 If you do a `docker ps` you should see the fluentd, kibana, elasticsearch, and qpid-router containers running.  NOTE: `atomic run` should pull all of the necessary images from dockerhub using the `latest` tag.
