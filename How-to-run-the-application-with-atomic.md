@@ -7,20 +7,12 @@ This should work with any platform where the **atomic** command is available.  F
     $ atomic --version
     1.4
 
-Create a runtime directory for atomic temp files and other artifacts:
-
-    $ sudo rm -rf bitscout-efk-atomicapp
-    $ mkdir bitscout-efk-atomicapp
-
-NOTE: You have to use sudo because atomic run uses sudo somehow to create files owned by root.
-
 Run the app:
 
-    $ cd bitscout-efk-atomicapp
     $ curl https://raw.githubusercontent.com/BitScoutOrg/efk-atomicapp/master/answers.conf.testing > answers.conf
-    $ atomic run bitscout/efk-atomicapp
+    $ atomic run --opt3="--answers=./answers.conf" bitscout/efk-atomicapp
 
-If you do a `docker ps` you should see the fluentd, kibana, elasticsearch, and qpid-router containers running.  NOTE: `atomic run` should pull all of the necessary images from dockerhub using the `latest` tag.
+If you do a `docker ps` you should see the rsyslog, kibana, elasticsearch, and qpid-router containers running.  NOTE: `atomic run` should pull all of the necessary images from dockerhub using the `latest` tag.
 
 Use
 
