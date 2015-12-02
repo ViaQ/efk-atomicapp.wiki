@@ -5,6 +5,11 @@ This should work with any platform where the **atomic** command is available.  F
     $ atomic --version
     1.4
 
+Make sure SELinux is active:
+
+    $ getenforce
+    Permissive
+
 Create a persistent directory for elasticsearch:
 
     $ HOSTDIR=${HOSTDIR:-/var/lib/bitscout}
