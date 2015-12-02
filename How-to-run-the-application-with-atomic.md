@@ -22,6 +22,18 @@ Run the app:
 
 If you do a `docker ps` you should see the fluentd, kibana, elasticsearch, and qpid-router containers running.  NOTE: `atomic run` should pull all of the necessary images from dockerhub using the `latest` tag.
 
+Use
+
+    $ curl http://localhost:9200/_search | python -mjson.tool
+
+to test if Elasticsearch is working, and use
+
+    $ firefox http://localhost:5601
+
+to go to the Kibana homepage.
+
+# Cleaning Up
+
 To stop and erase the containers:
 
     $ docker stop `docker ps -q` ; docker rm `docker ps -qa`
