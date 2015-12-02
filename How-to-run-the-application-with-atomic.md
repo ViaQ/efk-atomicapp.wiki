@@ -14,6 +14,11 @@ Create a persistent directory for elasticsearch:
     $ sudo chown -R $USER $ESHOSTDIR
     $ sudo chcon -Rt svirt_sandbox_file_t $ESHOSTDIR
 
+To verify this has passed correctly you can verify SELinux attributes for the directory:
+
+    $ ls -ldZ $ESHOSTDIR
+    drwxr-xr-x. 2 lvlcek root system_u:object_r:svirt_sandbox_file_t:s0 4096 Dec  2 11:39 /var/lib/bitscout/elasticsearch
+
 Create a runtime directory for atomic temp files and other artifacts:
 
     $ sudo rm -rf bitscout-efk-atomicapp
