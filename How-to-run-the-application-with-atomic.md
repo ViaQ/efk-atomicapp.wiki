@@ -1,9 +1,32 @@
+# QuickStart Instructions
+
 This should work with any platform where the **atomic** command is available.  For example, on Fedora 22, first make sure **atomic** is installed:
 
     $ sudo dnf install atomic
     ...
     $ atomic --version
     1.4
+
+Create a runtime directory for atomic temp files and other artifacts:
+
+    $ sudo rm -rf bitscout-efk-atomicapp
+    $ mkdir bitscout-efk-atomicapp
+
+NOTE: You have to use sudo because atomic run uses sudo somehow to create files owned by root.
+
+Run the app:
+
+    $ cd bitscout-efk-atomicapp
+    $ curl https://raw.githubusercontent.com/BitScoutOrg/efk-atomicapp/master/answers.conf.testing > answers.conf
+    $ atomic run bitscout/efk-atomicapp
+
+If you do a `docker ps` you should see the fluentd, kibana, elasticsearch, and qpid-router containers running.  NOTE: `atomic run` should pull all of the necessary images from dockerhub using the `latest` tag.
+
+To stop and erase the containers:
+
+    $ docker stop `docker ps -q` ; docker rm `docker ps -qa`
+
+# Using Persistent Elasticsearch Volume
 
 Make sure SELinux is active:
 
@@ -24,26 +47,7 @@ To verify this has passed correctly you can verify SELinux attributes for the di
     $ ls -ldZ $ESHOSTDIR
     drwxr-xr-x. 2 lvlcek root system_u:object_r:svirt_sandbox_file_t:s0 4096 Dec  2 11:39 /var/lib/bitscout/elasticsearch
 
-Create a runtime directory for atomic temp files and other artifacts:
-
-    $ sudo rm -rf bitscout-efk-atomicapp
-    $ mkdir bitscout-efk-atomicapp
-
-NOTE: You have to use sudo because atomic run uses sudo somehow to create files owned by root.
-
-Run the app:
-
-    $ cd bitscout-efk-atomicapp
-    $ wget https://github.com/BitScoutOrg/efk-atomicapp/blob/master/answers.conf
-    $ atomic run bitscout/efk-atomicapp
-    OR
-    $ atomic run bitscout/efk-atomicapp --provider=docker # run without answers.conf
-
-If you do a `docker ps` you should see the fluentd, kibana, elasticsearch, and qpid-router containers running.  NOTE: `atomic run` should pull all of the necessary images from dockerhub using the `latest` tag.
-
-To stop and erase the containers:
-
-    $ docker stop `docker ps -q` ; docker rm `docker ps -qa`
+# Building Images
 
 If the images are not available, build them from the BitScoutOrg git repos:
 
