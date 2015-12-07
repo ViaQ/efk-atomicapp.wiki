@@ -14,6 +14,14 @@ Run the app:
 
 If you do a `docker ps` you should see the rsyslog, kibana, elasticsearch, and qpid-router containers running.  NOTE: `atomic run` should pull all of the necessary images from dockerhub using the `latest` tag.
 
+    $ docker ps
+    CONTAINER ID        IMAGE                               COMMAND                  CREATED             STATUS              PORTS                                            NAMES
+    ce68030c4f81        bitscout/rsyslog-collector:latest   "/bin/sh -c /usr/sbin"   4 hours ago         Up 4 hours          5141/tcp, 0.0.0.0:5141->5141/udp                 bitscout-rsyslog-collector
+    5d49a34aeea9        bitscout/fluentd:latest             "fluentd"                4 hours ago         Up 4 hours          10514/tcp, 0.0.0.0:10514->10514/udp              bitscout-fluentd
+    0a4d8bd93fca        bitscout/kibana:latest              "sh /opt/app-root/src"   4 hours ago         Up 4 hours          0.0.0.0:5601->5601/tcp                           bitscout-kibana
+    a5a4fd8ece96        bitscout/qpid-router:latest         "/bin/sh -c /usr/sbin"   4 hours ago         Up 4 hours          0.0.0.0:5672->5672/tcp                           bitscout-qpid-router
+    0318dcba436b        bitscout/elasticsearch:latest       "sh /opt/app-root/src"   4 hours ago         Up 4 hours          0.0.0.0:9200->9200/tcp, 0.0.0.0:9300->9300/tcp   bitscout-elasticsearch
+
 # Testing
 
 Use
