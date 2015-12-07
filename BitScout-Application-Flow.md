@@ -6,4 +6,4 @@ The **fluentd** component uses the im_exec input module to run the simple_recv.p
 
 The **kibana** component can be used to visualize the data in **elasticsearch**.
 
-**rsyslog-collector** (syslog listener - udp port 5141 -> template bitscout JSON -> om_prog -> omamqp1.py) -> **qpid-router** -> **fluentd** (simple_recv.py -> im_exec -> JSON -> om_elasticsearch) -> **elasticsearch** -> **kibana**
+**rsyslog-collector** (syslog listener - udp port 5141 -> template bitscout JSON -> omprog -> omamqp1.py) -> **qpid-router** -> **fluentd** (simple_recv.py -> im_exec -> JSON -> om_elasticsearch) -> **elasticsearch** -> **kibana**
