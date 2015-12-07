@@ -14,6 +14,15 @@ Run the app:
 
 If you do a `docker ps` you should see the rsyslog, kibana, elasticsearch, and qpid-router containers running.  NOTE: `atomic run` should pull all of the necessary images from dockerhub using the `latest` tag.
 
+# Testing
+
+Use
+
+   $ curl https://raw.githubusercontent.com/BitScoutOrg/efk-atomicapp/master/make_rfc5424.py > make_rfc5424.py
+   $ python make_rfc5424.py localhost6 5141
+
+to send a bunch of syslog RFC 5424 formatted messages to the rsyslog-collector app.
+
 Use
 
     $ curl http://localhost:9200/_search | python -mjson.tool
@@ -57,7 +66,7 @@ If the images are not available, build them from the BitScoutOrg git repos:
 
 Grab and build the individual images:
 
-    $ for repo in fluentd elasticsearch kibana qpid-router rsyslog ; do
+    $ for repo in fluentd elasticsearch kibana qpid-router rsyslog-collector ; do
       git clone https://github.com/BitScoutOrg/docker-$repo
       cd $repo
       ./build-image.sh
