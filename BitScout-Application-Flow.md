@@ -1,0 +1,1 @@
+rsyslog-collector (syslog listener - udp port 5141 -> template bitscout JSON -> om_prog -> omamqp1.py) -> qpid-router -> fluentd (simple_recv.py -> im_exec -> JSON -> om_elasticsearch) -> elasticsearch -> kibana
