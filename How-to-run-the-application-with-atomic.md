@@ -25,10 +25,10 @@ If you do a `docker ps` you should see the rsyslog, kibana, elasticsearch, and q
 # Testing
 
 Use
-
+```
    $ curl https://raw.githubusercontent.com/BitScoutOrg/efk-atomicapp/master/make_rfc5424.py > make_rfc5424.py
    $ python make_rfc5424.py localhost6 5141
-
+```
 to send a bunch of syslog RFC 5424 formatted messages to the rsyslog-collector app.
 
 Use
