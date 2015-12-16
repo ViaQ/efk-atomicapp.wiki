@@ -43,6 +43,8 @@ By default, rsyslog listens to UDP and IPv6.  If you use something like ncat to 
 
     $ cat file.log | ncat -u -6 localhost6 5141
 
+### Testing with make_rfc5424.py
+
 Use
 ```
    $ curl https://raw.githubusercontent.com/BitScoutOrg/efk-atomicapp/master/make_rfc5424.py > make_rfc5424.py
