@@ -10,7 +10,7 @@ This should work with any platform where the **atomic** command is available.  F
 Run the app:
 
     $ curl https://raw.githubusercontent.com/BitScoutOrg/efk-atomicapp/master/answers.conf.testing > answers.conf
-    $ atomic run --opt3="--answers=./answers.conf" bitscout/efk-atomicapp
+    $ sudo atomic run --opt3="--answers=./answers.conf" bitscout/efk-atomicapp
 
 If you do a `docker ps` you should see the rsyslog, kibana, elasticsearch, and qpid-router containers running.  NOTE: `atomic run` should pull all of the necessary images from dockerhub using the `latest` tag.
 
