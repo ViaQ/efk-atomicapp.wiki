@@ -4,8 +4,8 @@ This should work with any platform where the **atomic** command is available.  F
 
     $ sudo dnf install atomic
     ...
-    $ atomic --version
-    1.4
+    $ sudo atomic --version
+    1.7
 
 Run the app:
 
