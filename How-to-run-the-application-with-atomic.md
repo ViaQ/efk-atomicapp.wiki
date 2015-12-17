@@ -47,7 +47,7 @@ By default, rsyslog listens to UDP and IPv6.  If you use something like ncat to 
 
 Use
 ```
-   $ curl https://raw.githubusercontent.com/BitScoutOrg/efk-atomicapp/master/make_rfc5424.py > make_rfc5424.py
+   $ curl https://raw.githubusercontent.com/BitScoutOrg/efk-atomicapp/master/make-rfc5424.py > make_rfc5424.py
    $ python make_rfc5424.py localhost6 5141
 ```
 to send a bunch of syslog RFC 5424 formatted messages to the rsyslog-collector app.
