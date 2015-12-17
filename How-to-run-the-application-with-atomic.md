@@ -37,20 +37,14 @@ If you are having connection problems with rsyslog, elasticsearch, etc. you may 
     $ sudo firewall-cmd --zone=FedoraWorkstation --add-interface=docker0
     $ sudo firewall-cmd --permanent --zone=FedoraWorkstation --add-interface=docker0
 
-### IPv6/UDP
-
-By default, rsyslog listens to UDP and IPv6.  If you use something like ncat to send messages to the rsyslog listener, you will need to use the -u and -6 flags:
-
-    $ cat file.log | ncat -u -6 localhost6 5141
-
 ### Testing with make_rfc5424.py
 
 Use
 ```
    $ curl https://raw.githubusercontent.com/BitScoutOrg/efk-atomicapp/master/make-rfc5424.py > make_rfc5424.py
-   $ python make_rfc5424.py localhost6 5141
+   $ python make_rfc5424.py | nc localhost 5141
 ```
-to send a bunch of syslog RFC 5424 formatted messages to the rsyslog-collector app.
+to send a bunch of syslog RFC 5424 formatted messages to the rsyslog-collector app.  The latest rsyslog-collector app listens to both TCP and UDP.  To use UDP, use ```nc -u```.
 
 Use
 
