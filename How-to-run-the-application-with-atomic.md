@@ -41,7 +41,7 @@ If you are having connection problems with rsyslog, elasticsearch, etc. you may 
 
 Use
 ```
-   $ curl https://raw.githubusercontent.com/ViaQ/efk-atomicapp/master/make-rfc5424.py > make_rfc5424.py
+   $ curl https://raw.githubusercontent.com/ViaQ/integration-tests/master/make-rfc5424.py > make_rfc5424.py
    $ python make_rfc5424.py localhost 5141
 ```
 to send a bunch of syslog RFC 5424 formatted messages, one message per network sendto(), using UDP, to the rsyslog-collector app.  The latest rsyslog-collector app listens to both TCP and UDP.
