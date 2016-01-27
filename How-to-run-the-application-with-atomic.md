@@ -5,7 +5,7 @@ This should work with any platform where the **atomic** command is available.  F
     $ sudo dnf install atomic
     ...
     $ sudo atomic --version
-    1.7
+    1.7 # also works with 1.8
 
 Run the app:
 
