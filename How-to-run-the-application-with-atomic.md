@@ -71,7 +71,7 @@ Make sure SELinux is active:
 
 Create a persistent directory for elasticsearch:
 
-    $ HOSTDIR=${HOSTDIR:-/var/lib/bitscout}
+    $ HOSTDIR=${HOSTDIR:-/var/lib/viaq}
     $ ESHOSTDIR=${ESHOSTDIR:-$HOSTDIR/elasticsearch}
     $ sudo rm -rf $ESHOSTDIR
     $ sudo mkdir -p $ESHOSTDIR
@@ -81,25 +81,25 @@ Create a persistent directory for elasticsearch:
 To verify this has passed correctly you can verify SELinux attributes for the directory:
 
     $ ls -ldZ $ESHOSTDIR
-    drwxr-xr-x. 2 lvlcek root system_u:object_r:svirt_sandbox_file_t:s0 4096 Dec  2 11:39 /var/lib/bitscout/elasticsearch
+    drwxr-xr-x. 2 lvlcek root system_u:object_r:svirt_sandbox_file_t:s0 4096 Dec  2 11:39 /var/lib/viaq/elasticsearch
 
 # Building Images
 
-If the images are not available, build them from the BitScoutOrg git repos:
+If the images are not available, build them from the ViaQ git repos:
 
 Grab and build the individual images:
 
     $ for repo in fluentd elasticsearch kibana qpid-router rsyslog-collector ; do
-      git clone https://github.com/BitScoutOrg/docker-$repo
+      git clone https://github.com/ViaQ/docker-$repo
       cd $repo
       ./build-image.sh
       cd ..
-      git clone https://github.com/BitScoutOrg/nulecule-$repo
+      git clone https://github.com/ViaQ/nulecule-$repo
       cd $repo
       ./build-image.sh
       cd ..
     done
-    $ git clone https://github.com/BitScoutOrg/efk-atomicapp
+    $ git clone https://github.com/ViaQ/efk-atomicapp
     $ cd efk-atomicapp
     $ ./build-image.sh
 
